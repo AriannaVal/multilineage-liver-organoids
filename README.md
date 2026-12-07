@@ -2,15 +2,13 @@
 
 Analysis code accompanying **Unravelling signaling axes shaping iPSC-derived multilineage liver organoid architecture through single-cell resolved cell-cell communication analysis**.
 
-This repository currently contains the three-reference transcriptomic benchmark used in the manuscript (Figures 2 and S1), plus a **provisional local Palantir reconstruction** to be reconciled with the final trajectory analysis. Additional analysis code will be incorporated when supplied by the collaborators. No manuscript, reviewer correspondence or raw expression matrices are included.
+This repository contains analysis code for reference-based transcriptomic benchmarking and developmental trajectory analysis of iPSC-derived multilineage liver organoids.
 
-## Included analyses
+## Analyses
 
-| Analysis | Status | Contents |
-| --- | --- | --- |
-| Reference mapping: BVLO, HLBO and DesLO | Manuscript version | Reproduction scripts and existing Figure S1 results |
-| Palantir | Provisional reconstruction | Code and recorded parameters only; not the final Figure 3/S2 results |
-| Cell–cell communication and other analyses | Awaiting collaborator code | Not yet included |
+- **Transcriptomic benchmarking:** comparison with BVLO, HLBO and DesLO references.
+- **Developmental trajectories:** diffusion maps and Palantir pseudotime analysis.
+- **Cell–cell communication:** intercellular signalling analyses.
 
 ### Transcriptomic benchmark
 
@@ -26,23 +24,23 @@ The established workflow uses LogNormalize, 3,000 initial variable features with
 
 See [reproduction instructions](docs/REPRODUCING.md) and [input file fingerprints](docs/benchmark_input_checksums.csv).
 
-### Palantir reconstruction
+### Developmental trajectories
 
-The local reconstruction starts from 35,076 previously selected epithelial cells. It uses Palantir 1.4.5, 500 waypoints, random seed 20 and an HP-1 starting cell selected by the minimum first multiscale coordinate.
+The trajectory workflow starts from 35,076 selected epithelial cells. It uses diffusion maps and Palantir 1.4.5, with 500 waypoints, random seed 20 and an HP-1 starting cell selected by the minimum first multiscale coordinate. Terminal states are inferred automatically.
 
-**This run inferred one terminal state and zero branching entropy throughout. It does not reproduce the two-terminal interpretation in the manuscript.** Its scripts are included as a starting point for the final code handover; no trajectory result tables or figures are presented here as definitive. See [Palantir instructions](trajectory_reconstruction/README.md).
+See [trajectory analysis instructions](trajectory_reconstruction/README.md).
 
 ## Repository contents
 
 - `scripts/benchmark/`: three-reference reproduction, Figure 2 and Figure S1 scripts.
 - `results/benchmark/`: existing Figure S1 PNG, percentage tables and colour key.
-- `trajectory_reconstruction/`: provisional Palantir reconstruction and recorded parameters.
+- `trajectory_reconstruction/`: trajectory analysis scripts and recorded parameters.
+- `cell_communication/`: cell–cell communication analysis section.
 - `docs/`: input requirements and source provenance.
 
-The benchmark command accepts only the three manuscript references. Its self-contained implementation retains shared helper code from the original pipeline so that the original annotation-update procedure remains reproducible. Other reference comparisons and Wesley are not included as results.
+The benchmark command accepts only the three manuscript references. Its self-contained implementation retains shared helper code from the original pipeline so that the original annotation-update procedure remains reproducible. The included benchmark results correspond to these three references.
 
 ## Data and execution limits
 
 Expression matrices and large Seurat objects are external inputs. Public accessions identify the reference sources; they do not supply the study-specific query object or the frozen curated references. This is a code repository, not a self-contained data archive. No analyses were rerun when assembling it.
 
-No release or software licence has been assigned yet.

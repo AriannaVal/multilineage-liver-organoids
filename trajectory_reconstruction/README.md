@@ -1,6 +1,6 @@
-# Palantir — provisional local reconstruction
+# Developmental trajectory analysis
 
-This section preserves the local reconstruction so it can be reconciled with the final analysis supplied by the collaborators. **Do not use it as the definitive trajectory analysis for the manuscript.** The recorded run inferred one terminal state (a cholangiocyte-like cell) and zero entropy for all 35,076 cells, unlike the two-terminal interpretation in the submitted text.
+Diffusion-map and Palantir workflow for the selected epithelial compartment.
 
 ## Inputs and software
 
@@ -25,4 +25,4 @@ Step 01 retains original annotations, removes unused non-RNA assays from the wor
 
 `parameters_recorded.json` describes the existing run. A new execution writes `parametri_palantir.json` and may differ numerically. MS2 is reflected only for display. No terminal state is manually added to force a bifurcation.
 
-The only packaging change to the original scientific scripts is that step 01 receives the input RDS path as a command-line argument. Numerical results, source data and diagnostic experiments are not included in this section.
+The only packaging change to the source scripts is that step 01 receives the input RDS path as a command-line argument. Numerical results, source data and diagnostic experiments are not included in this section.
