@@ -1,0 +1,27 @@
+# Local inputs and regenerated outputs
+.DS_Store
+.Rhistory
+.RData
+__pycache__/
+*.pyc
+.venv/
+.env
+*.rds
+*.RDS
+*.h5ad
+*.h5
+*.h5seurat
+*.h5Seurat
+*.mtx
+*.mtx.gz
+*.tar
+*.tar.gz
+*.zip
+output/
+references/
+mapping/
+trajectory_reconstruction/*
+!trajectory_reconstruction/*.R
+!trajectory_reconstruction/*.py
+!trajectory_reconstruction/README.md
+!trajectory_reconstruction/parameters_recorded.json
