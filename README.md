@@ -6,7 +6,7 @@ This repository contains analysis code for reference-based transcriptomic benchm
 
 ## Analyses
 
-- **Transcriptomic benchmarking:** comparison with BVLO, HLBO and DesLO references.
+- **Transcriptomic benchmarking:** comparison with BVLO, HLBO and DesLO references, plus a primary-liver comparison using Wesley et al.
 - **Developmental trajectories:** diffusion maps and Palantir pseudotime analysis.
 - **Cell–cell communication:** intercellular signalling analyses.
 
@@ -24,6 +24,10 @@ The established workflow uses LogNormalize, 3,000 initial variable features with
 
 See [reproduction instructions](docs/REPRODUCING.md) and [input file fingerprints](docs/benchmark_input_checksums.csv).
 
+### Primary-liver comparison
+
+The additional Wesley et al. benchmark uses 13,208 primary fetal/adult reference cells from four author-deposited compartments and retains all 52,819 query cells. Mapping parameters are unchanged. Author annotations are retained, shared barcodes are deduplicated and Kupffer cells are excluded before reference preprocessing. The reference UMAP is recalculated. See [Wesley code and reproduction instructions](scripts/wesley/README.md) for inputs, execution and interpretation limits.
+
 ### Developmental trajectories
 
 The trajectory workflow starts from 35,076 selected epithelial cells. It uses diffusion maps and Palantir 1.4.5, with 500 waypoints, random seed 20 and an HP-1 starting cell selected by the minimum first multiscale coordinate. Terminal states are inferred automatically.
@@ -33,12 +37,13 @@ See [trajectory analysis instructions](trajectory_reconstruction/README.md).
 ## Repository contents
 
 - `scripts/benchmark/`: three-reference reproduction, Figure 2 and Figure S1 scripts.
+- `scripts/wesley/`: primary-liver reference preparation, mapping, plots and detailed benchmark table.
 - `results/benchmark/`: existing Figure S1 PNG, percentage tables and colour key.
 - `trajectory_reconstruction/`: trajectory analysis scripts and recorded parameters.
 - `cell_communication/`: cell–cell communication analysis section.
 - `docs/`: input requirements and source provenance.
 
-The benchmark command accepts only the three manuscript references. Its self-contained implementation retains shared helper code from the original pipeline so that the original annotation-update procedure remains reproducible. The included benchmark results correspond to these three references.
+The original benchmark command accepts only the three organoid references; Wesley is run separately using `scripts/wesley/`. The three-reference implementation retains shared helper code from the original pipeline so that the original annotation-update procedure remains reproducible. The included Figure S1 results correspond to the three organoid references.
 
 ## Data and execution limits
 
