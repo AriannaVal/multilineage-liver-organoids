@@ -30,7 +30,7 @@ The additional Wesley et al. benchmark uses 13,208 primary fetal/adult reference
 
 ### Developmental trajectories
 
-The trajectory workflow starts from 35,076 selected epithelial cells. It uses diffusion maps and Palantir 1.4.5, with 500 waypoints, random seed 20 and an HP-1 starting cell selected by the minimum first multiscale coordinate. Terminal states are inferred automatically.
+The author-supplied trajectory workflow selects the parenchymal populations, uses an HP-1 starting cell with highest SOX2 expression and two terminal states selected from preliminary pseudotime. Recorded R and Python environments and selected cell identifiers accompany the script.
 
 See [trajectory analysis instructions](trajectory_reconstruction/README.md).
 
@@ -40,7 +40,8 @@ See [trajectory analysis instructions](trajectory_reconstruction/README.md).
 - `scripts/wesley/`: primary-liver reference preparation, mapping, plots and detailed benchmark table.
 - `results/benchmark/`: existing Figure S1 PNG, percentage tables and colour key.
 - `trajectory_reconstruction/`: trajectory analysis scripts and recorded parameters.
-- `cell_communication/`: cell–cell communication analysis section.
+- `cell_communication/`: CellChat analysis, statistics and recorded software versions.
+- `figure1/`: GO enrichment, population composition and recorded software versions.
 - `docs/`: input requirements and source provenance.
 
 The original benchmark command accepts only the three organoid references; Wesley is run separately using `scripts/wesley/`. The three-reference implementation retains shared helper code from the original pipeline so that the original annotation-update procedure remains reproducible. The included Figure S1 results correspond to the three organoid references.

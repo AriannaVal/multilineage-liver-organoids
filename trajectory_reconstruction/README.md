@@ -1,28 +1,17 @@
 # Developmental trajectory analysis
 
-Diffusion-map and Palantir workflow for the selected epithelial compartment.
+Author-supplied workflow for Figure 3 and Figure S2.
 
-## Inputs and software
-
-- External `sub_chol_bkp.rds`: the already selected 35,076-cell object, before Palantir. Manual CellSelector selection is not repeated.
-- R packages: Seurat, SeuratExtend, ggplot2 and patchwork.
-- Python: Palantir **1.4.5**, pandas and numpy, with their compatible dependencies. Only the Palantir version is pinned here; this is not a full environment lock.
-
-## Execution
-
-Run from the repository root in an environment containing the required packages:
+Run from the repository root with the annotated Seurat object at `data/hobj_annotated.rds`:
 
 ```sh
-Rscript trajectory_reconstruction/01_riparti_dopo_CellSelector.R /path/to/sub_chol_bkp.rds
-python trajectory_reconstruction/02_diffusion.py
-python trajectory_reconstruction/04_palantir.py
-Rscript trajectory_reconstruction/05_figura_finale.R
+Rscript trajectory_reconstruction/palantir_trajectory.R
 ```
 
-Step 05 sources step 03 for plotting. The code creates ignored intermediate files under `trajectory_reconstruction/` and figures under that directory and `output/pdf/`; it can overwrite previous reconstruction outputs.
+The script selects HP-1/2/3, Cholangiocyte-1/2/3/4 and Hepatocytes, reprocesses the RNA assay and runs diffusion maps and Palantir through SeuratExtend. The starting cell is the HP-1 cell with highest SOX2 expression. Hepatocyte and Cholangiocyte-2 terminal cells are selected near the 99th percentile of preliminary pseudotime within each population. The final run uses these two fixed terminal states.
 
-Step 01 retains original annotations, removes unused non-RNA assays from the working copy, normalizes RNA, selects the default 2,000 variable genes, scores cell cycle, regresses percent.mt/S.Score/G2M.Score, and computes PCA and UMAP. Diffusion maps use 50 components. Palantir uses 500 waypoints, `seed=20`, automatic terminal states and `use_early_cell_as_start=True`. The root is chosen among HP-1 cells by the minimum first multiscale coordinate. This is a specified biological/root choice, not a random seed.
+`selected_cells.rds` records the supplied start and terminal cell identifiers. The script regenerates this record under `results/palantir/`; it does not read the supplied record as an input. Additional outputs include gene trends and ten alternative-start runs with the same terminal states. These assess sensitivity to the starting cell, not independent terminal-state stability.
 
-`parameters_recorded.json` describes the existing run. A new execution writes `parametri_palantir.json` and may differ numerically. MS2 is reflected only for display. No terminal state is manually added to force a bifurcation.
+Software records are in `sessionInfo_palantir.txt` and `python_config_palantir.txt`. The latter records the author's Windows environment; recreate the `seuratextend` conda environment locally. Outputs are written to `results/palantir/`. The large input object is external.
 
-The only packaging change to the source scripts is that step 01 receives the input RDS path as a command-line argument. Numerical results, source data and diagnostic experiments are not included in this section.
+These author-supplied files replace the earlier local reconstruction in the current repository; earlier files remain in Git history. Scripts were syntax-checked, not rerun during repository assembly.

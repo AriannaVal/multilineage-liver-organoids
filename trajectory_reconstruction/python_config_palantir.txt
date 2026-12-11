@@ -1,0 +1,9 @@
+python:         C:/Users/lvigani/AppData/Local/r-miniconda/envs/seuratextend/python.exe
+libpython:      C:/Users/lvigani/AppData/Local/r-miniconda/envs/seuratextend/python310.dll
+pythonhome:     C:/Users/lvigani/AppData/Local/r-miniconda/envs/seuratextend
+version:        3.10.13 | packaged by conda-forge | (main, Oct 26 2023, 18:01:37) [MSC v.1935 64 bit (AMD64)]
+Architecture:   64bit
+numpy:          C:/Users/lvigani/AppData/Local/r-miniconda/envs/seuratextend/Lib/site-packages/numpy
+numpy_version:  1.26.4
+
+NOTE: Python version was forced by use_python() function
