@@ -14,4 +14,3 @@ The script selects HP-1/2/3, Cholangiocyte-1/2/3/4 and Hepatocytes, reprocesses 
 
 Software records are in `sessionInfo_palantir.txt` and `python_config_palantir.txt`. The latter records the author's Windows environment; recreate the `seuratextend` conda environment locally. Outputs are written to `results/palantir/`. The large input object is external.
 
-These author-supplied files replace the earlier local reconstruction in the current repository; earlier files remain in Git history. Scripts were syntax-checked, not rerun during repository assembly.

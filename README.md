@@ -46,7 +46,7 @@ See [trajectory analysis instructions](trajectory_reconstruction/README.md).
 
 The original benchmark command accepts only the three organoid references; Wesley is run separately using `scripts/wesley/`. The three-reference implementation retains shared helper code from the original pipeline so that the original annotation-update procedure remains reproducible. The included Figure S1 results correspond to the three organoid references.
 
-## Data and execution limits
+## Input data
 
-Expression matrices and large Seurat objects are external inputs. Public accessions identify the reference sources; they do not supply the study-specific query object or the frozen curated references. This is a code repository, not a self-contained data archive. No analyses were rerun when assembling it.
+Execution requires external expression matrices, the study-specific annotated Seurat object and the curated reference objects described in the reproduction instructions. Public accessions identify the source reference datasets.
 
