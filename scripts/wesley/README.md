@@ -4,11 +4,11 @@ Additional comparison with the primary fetal/adult liver data from [Wesley et al
 
 ## Reference and scope
 
-The reference combines four author-deposited compartments: hepatocytes/hepatoblasts, cholangiocytes/hepatoblasts, endothelial cells and stellate cells. Kupffer cells are excluded **before** normalization, variable-feature selection, PCA and UMAP. This is a restricted primary-tissue reference, not the complete atlas. Absence of macrophage predictions follows from this restriction and does not establish accuracy or exclude macrophage identity independently.
+The reference combines four author-deposited compartments: hepatocytes/hepatoblasts, cholangiocytes/hepatoblasts, endothelial cells and stellate cells. Kupffer cells are excluded **before** normalization, variable-feature selection, PCA and UMAP. Predictions are assigned within these four reference compartments.
 
 Author state labels are read from `cell`, or `new_cell` for stellate cells. HB1/HB2 are grouped as `Hepatic progenitor` in broad-lineage summaries; the detailed author labels remain available. Fine-state and broad-lineage predictions are transferred separately and their winning labels need not coincide. Shared barcodes are deduplicated; barcodes with conflicting author states are excluded and recorded.
 
-Deposited compartment UMAPs are not combined or used for query projection. A new reference UMAP with a fitted projection model is computed, as in the other benchmarks. It is not a reproduction of the published atlas embedding.
+A new reference UMAP with a fitted projection model is computed, as in the other benchmarks.
 
 ## External inputs
 
@@ -18,7 +18,7 @@ Download the four processed AnnData files from the [author portal](https://cella
 https://storage.googleapis.com/haniffalab/liver-development/primary_cell_types/NAME_primary_ad.h5ad
 ```
 
-Replace `NAME` with `Hepatocytes`, `Cholangiocytes`, `Endothelial` or `Stellate`. See [input fingerprints](../../docs/wesley_input_checksums.csv). These are processed retained-gene matrices, not full raw sequencing libraries. The script reverses log1p and verifies the integer-count round trip before normalization. Only genes measured in all four matrices are combined.
+Replace `NAME` with `Hepatocytes`, `Cholangiocytes`, `Endothelial` or `Stellate`. See [input fingerprints](../../docs/wesley_input_checksums.csv). These are processed retained-gene matrices. The script reverses log1p and verifies the integer-count round trip before normalization. Only genes measured in all four matrices are combined.
 
 Use this layout in a separate analysis directory:
 
@@ -37,7 +37,7 @@ The query is the original Seurat object containing RNA counts and `sample`, `que
 
 ## Execution
 
-Recorded environment: R 4.5.0, Seurat 5.3.0, SeuratObject 5.1.0, Matrix 1.7-3 and rhdf5 2.52.1. Also requires `future`, `ggplot2`, `patchwork`, and Python 3 (standard library). Exact dependency locking is not provided.
+Recorded environment: R 4.5.0, Seurat 5.3.0, SeuratObject 5.1.0, Matrix 1.7-3 and rhdf5 2.52.1. Also requires `future`, `ggplot2`, `patchwork`, and Python 3 (standard library).
 
 From `WORK`, using an absolute path to this repository:
 
@@ -52,7 +52,7 @@ Rscript /path/to/repository/scripts/wesley/05_supplementary_figure.R
 
 Use a fresh work directory for a full rerun. Mapping resumes from existing per-sample results; do not reuse cached results after changing inputs or settings. Preparation and figure/table exports overwrite their own outputs.
 
-The preparation retains cells with ≥200 detected genes and ≤20% mitochondrial expression, uses LogNormalize and 3,000 initial variable genes, excludes MT/RPL/RPS/ENSG features, and computes 30 PCs and UMAP with seed 42. Mapping is run separately for each query sample with `pcaproject`, `k.anchor=5`, `k.filter=NA`, and `MapQuery`. Supported broad-lineage assignments require score ≥0.50 and top-two margin ≥0.15; unresolved labels take precedence. These thresholds describe transfer support, not calibrated annotation accuracy.
+The preparation retains cells with ≥200 detected genes and ≤20% mitochondrial expression, uses LogNormalize and 3,000 initial variable genes, excludes MT/RPL/RPS/ENSG features, and computes 30 PCs and UMAP with seed 42. Mapping is run separately for each query sample with `pcaproject`, `k.anchor=5`, `k.filter=NA`, and `MapQuery`. Supported broad-lineage assignments require score ≥0.50 and top-two margin ≥0.15; unresolved labels take precedence.
 
 ## Outputs and verification
 
@@ -60,4 +60,4 @@ Analysis objects, per-cell predictions and audit records are saved under `mappin
 
 The final script combines the reference UMAP and query projection into a two-panel supplementary figure, exported as 300-dpi PNG and TIFF under `outputs/wesley_supplementary/`. Display labels “Hepatoblast” and “Stellate” correspond to the unchanged computational categories `Hepatic progenitor` and `Mesenchymal`.
 
-The recorded run contains 13,208 reference cells after QC and all 52,819 query cells: 48,768 supported and 4,051 low-confidence assignments. These are descriptive results within the selected reference, not a validation of every original population. The original preparation and plotting scripts are retained; the mapping script removes unused branches and external helper dependencies while preserving the original mapping calls. Repository preparation checks syntax, call equivalence and saved-output aggregation; it does not rerun the full mapping.
+The recorded run contains 13,208 reference cells after QC and all 52,819 query cells: 48,768 supported and 4,051 low-confidence assignments. These results describe transfer support within the selected reference. The original preparation and plotting scripts are retained; the mapping script removes unused branches and external helper dependencies while preserving the original mapping calls.

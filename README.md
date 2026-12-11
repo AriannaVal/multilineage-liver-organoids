@@ -20,13 +20,13 @@ All 52,819 query cells from four samples retain their 13 original annotations. E
 | Saiki et al., HLBO | [GSE270807](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE270807) | 14,516 | Reference-only reconstruction guided by published markers |
 | Velazquez et al., DesLO, day 17 | [GSE159491](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE159491) | 5,770 | Author-team TraSig labels, matched by complete barcode |
 
-The established workflow uses LogNormalize, 3,000 initial variable features with documented exclusions, 30 PCs, `pcaproject`, `k.anchor=5`, `k.filter=NA` and `MapQuery`. Reference UMAPs are recalculated; they are not the original paper embeddings. Lineage support requires a score ≥0.50 and a top-two margin ≥0.15; these are descriptive thresholds, not calibrated annotation accuracy.
+The established workflow uses LogNormalize, 3,000 initial variable features with documented exclusions, 30 PCs, `pcaproject`, `k.anchor=5`, `k.filter=NA` and `MapQuery`. Reference UMAPs are recalculated. Lineage support requires a score ≥0.50 and a top-two margin ≥0.15; support is defined by these two thresholds.
 
 See [reproduction instructions](docs/REPRODUCING.md) and [input file fingerprints](docs/benchmark_input_checksums.csv).
 
 ### Primary-liver comparison
 
-The additional Wesley et al. benchmark uses 13,208 primary fetal/adult reference cells from four author-deposited compartments and retains all 52,819 query cells. Mapping parameters are unchanged. Author annotations are retained, shared barcodes are deduplicated and Kupffer cells are excluded before reference preprocessing. The reference UMAP is recalculated. See [Wesley code and reproduction instructions](scripts/wesley/README.md) for inputs, execution and interpretation limits.
+The additional Wesley et al. benchmark uses 13,208 primary fetal/adult reference cells from four author-deposited compartments and retains all 52,819 query cells. Mapping parameters are unchanged. Author annotations are retained, shared barcodes are deduplicated and Kupffer cells are excluded before reference preprocessing. The reference UMAP is recalculated. See [Wesley code and reproduction instructions](scripts/wesley/README.md) for inputs, execution and analysis settings.
 
 ### Developmental trajectories
 

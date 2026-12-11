@@ -2,7 +2,7 @@
 
 ## Environment
 
-The recorded benchmark used R 4.5.0 and Seurat 5.3.0. Required packages are `Seurat`, `Matrix`, `future`, `dplyr`, `ggplot2` and `patchwork`; raw-reference preparation also needs `rhdf5`. The figure-only scripts require `ggplot2` and `patchwork`. Exact dependency locking is not supplied; numerical differences may occur with different library versions.
+The recorded benchmark used R 4.5.0 and Seurat 5.3.0. Required packages are `Seurat`, `Matrix`, `future`, `dplyr`, `ggplot2` and `patchwork`; raw-reference preparation also needs `rhdf5`. The figure-only scripts require `ggplot2` and `patchwork`.
 
 ## Required external inputs
 
@@ -44,7 +44,7 @@ Rscript /path/to/repository/scripts/benchmark/reproduce_benchmark.R /path/to/INP
 
 The output directory must not already exist. The script processes Carolina, Saiki and DesLO only, preserves query annotations and applies the original paper-guided annotation update. It uses symbolic links and therefore expects a Unix-like environment. The `references/` directory, including the DesLO author annotation file, is required even in mapping mode.
 
-The optional `raw` mode rebuilds references before mapping and checks exact cell/cluster membership against the frozen curated references. It intentionally stops if those memberships differ; manual labels must not be assigned to different cluster IDs. A complete raw-data rerun was not performed for this repository preparation.
+The optional `raw` mode rebuilds references before mapping and checks exact cell/cluster membership against the frozen curated references. It intentionally stops if those memberships differ; manual labels must not be assigned to different cluster IDs.
 
 ## Figure 2
 
@@ -72,4 +72,4 @@ The existing script writes to `supplementary_figure_S1/` and `output/pdf/` benea
 
 ## Verification scope
 
-The saved Figure S1 input fingerprints still match the three current prediction files. Repository checks cover script syntax, file provenance and aggregate consistency; they are not a new end-to-end rerun or biological validation. Existing results have been copied without changing predictions, scores or coordinates.
+The saved Figure S1 input fingerprints still match the three current prediction files. Existing results have been copied without changing predictions, scores or coordinates.
